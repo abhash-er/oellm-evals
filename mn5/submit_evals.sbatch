@@ -15,6 +15,10 @@ module load singularity/4.1.5 >/dev/null 2>&1
 export SINGULARITYENV_LD_LIBRARY_PATH=/usr/local/lib/python3.12/dist-packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib:/.singularity.d/libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
 export NLTK_DATA=/gpfs/scratch/ehpc532/eit234648/oellm_eval/hf_home/nltk_data SINGULARITYENV_NLTK_DATA=/gpfs/scratch/ehpc532/eit234648/oellm_eval/hf_home/nltk_data
 export SINGULARITYENV_LIGHTEVAL_BOOTSTRAP_ITERS=0
+# Packages the image lacks (IFEval needs langdetect) live in a pip --target overlay; code tasks (MBPP, HumanEval)
+# need the pre-cached evaluate `code_eval` module under HF_HOME/modules and the explicit opt-in.
+export SINGULARITYENV_PYTHONPATH=/gpfs/scratch/ehpc532/eit234648/oellm_eval/pyoverlay
+export SINGULARITYENV_HF_EVALUATE_OFFLINE=1 SINGULARITYENV_HF_ALLOW_CODE_EVAL=1
 
 CSV_PATH="/gpfs/scratch/ehpc532/eit234648/oellm_eval/run1/jobs.csv"
 NUM_JOBS=__NJOBS__

@@ -22,7 +22,7 @@ BASE = "base_iter0500"
 
 GLOBAL_MMLU = "cs de el en es fr it lt nl pl pt ro sr sv tr uk".split()
 INCLUDE = ("albanian basque bulgarian croatian dutch estonian finnish french georgian german greek hungarian "
-           "italian lithuanian north_macedonian polish portuguese serbian spanish turkish ukrainian").split()
+           "italian lithuanian polish portuguese serbian spanish turkish ukrainian").split()  # no north_macedonian task in the harness
 BELEBELE = ("bul_Cyrl hrv_Latn ces_Latn dan_Latn nld_Latn eng_Latn est_Latn fin_Latn fra_Latn deu_Latn ell_Grek "
             "hun_Latn ita_Latn lvs_Latn lit_Latn mlt_Latn pol_Latn por_Latn ron_Latn slk_Latn slv_Latn spa_Latn "
             "swe_Latn nob_Latn").split()

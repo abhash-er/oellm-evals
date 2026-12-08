@@ -9,3 +9,11 @@ oellm-eval has no MN5 cluster profile, so these files run the harness by hand, f
 - `submit.sh [NUM_JOBS] [PARALLEL] [LIMIT]` — fills the array size from `jobs.csv` and submits; `LIMIT=20 bash submit.sh 1 1` for a smoke run.
 
 Cluster layout: `/gpfs/scratch/ehpc532/eit234648/oellm_eval/{oellm-eval, hf_home, run1}`.
+
+## Offline gotchas found in the 2026-12-08 smoke run
+
+- lm-eval needs the processed `datasets` Arrow cache, not just a Hub snapshot: build it on the login node with `build_caches.py repo[:config] ...` (a venv with `datasets` on `/usr/bin/python3`), with `HF_HOME` pointing at the shared cache.
+- `google/IFEval` at the `main` ref fails to parse with datasets 4.5 ("Feature type 'Json' not found"); pinning the same commit as `revision=` works.
+- The image lacks `langdetect` (IFEval) and the `code_eval` metric module (MBPP/HumanEval): a `pip --target` overlay on `PYTHONPATH` and a pre-cached `evaluate.load("code_eval")` under `HF_HOME/modules`, plus `HF_ALLOW_CODE_EVAL=1`.
+- There is no `include_base_44_north_macedonian` task in the image's harness.
+- `introspect.sbatch` + `introspect_tasks.py` print, from inside the image, the harness versions and each task's dataset repo/config.
